@@ -20,6 +20,7 @@ if not MONGO_STRING or not DB_NAME:
 try:
     client=AsyncMongoClient(MONGO_STRING)
     db=client[DB_NAME]
+    #walau udah konek database belum muncull di atlas, kayaknya pas udah di pake(untuk create dll) baru dibuat
     print("Successfully connetced")
 except PyMongoError as e:
     raise RuntimeError(f"MongoDB connection error: {e}")

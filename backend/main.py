@@ -18,10 +18,19 @@ from bson import ObjectId
 notes_collection=db.notes 
 
 app=FastAPI()
-#dont forget to add corsmiddleware to connect frontend and backend
+
+origins=[
+    "https://fuzzy-goggles-7vjxxggxrprphrq4v-5173.app.github.dev" #this should be a string
+]
+app.add_middleware( 
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 #ACTUAL API
-
 class Note(BaseModel):
     title:str
     text: str
